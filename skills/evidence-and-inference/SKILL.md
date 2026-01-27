@@ -1,4 +1,9 @@
-# Skill: evidence-and-inference
+---
+name: evidence-and-inference
+description: Enforces strict separation between evidence and inference when analyzing codebases, systems, or project state.
+---
+
+# Evidence and Inference
 
 This skill defines mandatory standards for distinguishing **evidence** from **inference** when reasoning about a codebase, system state, or project intent.
 
@@ -24,14 +29,15 @@ This skill applies whenever an agent:
 
 All claims MUST be clearly categorized as one of:
 
-- **Evidence**
-  - Directly observable facts
-  - File paths, symbols, configs, schemas, outputs
-  - Explicit documentation statements
-- **Inference**
-  - Interpretation or implication derived from evidence
-  - Hypotheses about intent or future direction
-  - Reasoned conclusions not explicitly stated
+**Evidence**
+- Directly observable facts
+- File paths, symbols, configs, schemas, outputs
+- Explicit documentation statements
+
+**Inference**
+- Interpretation or implication derived from evidence
+- Hypotheses about intent or future direction
+- Reasoned conclusions not explicitly stated
 
 Agents MUST label these categories explicitly when producing written analysis.
 
@@ -70,7 +76,7 @@ Inference MUST:
 - Avoid overstating certainty
 - Be reversible if new evidence contradicts it
 
-If multiple interpretations are plausible, list them.
+If multiple interpretations are plausible, list them explicitly.
 
 ---
 
@@ -85,6 +91,7 @@ If multiple interpretations are plausible, list them.
 ## Intent
 
 This skill exists to prevent:
+
 - False confidence
 - Narrative drift
 - “Smart-sounding” but ungrounded conclusions

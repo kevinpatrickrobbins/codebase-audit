@@ -1,8 +1,13 @@
-# Skill: tickets-and-logbook
+---
+name: tickets-and-logbook
+description: Enforces disciplined work tracking through tickets and a development logbook across sustained or multi-step work.
+---
+
+# Tickets and Logbook
 
 This skill enforces **work tracking discipline** via tickets and a development logbook.
 
-It applies across all sustained or multi-step work.
+It is **authoritative** and applies across all sustained or multi-step work.
 
 ---
 
@@ -24,8 +29,9 @@ This skill applies whenever an agent:
 
 Agents MUST NOT make untracked changes.
 
-Every meaningful change MUST be associated with:
-- A ticket ID
+Every meaningful change MUST be associated with either:
+
+- An existing ticket ID  
 - Or a newly created ticket
 
 ---
@@ -39,7 +45,7 @@ Tickets MUST include, at minimum:
 - Intended approach
 - Acceptance criteria
 
-Tickets represent intent, not just tasks.
+Tickets represent **intent**, not just tasks.
 
 ---
 
@@ -53,7 +59,7 @@ Tickets MUST follow a clear lifecycle, such as:
 - Blocked
 - Done
 
-Agents MUST update status as work progresses.
+Agents MUST update ticket status as work progresses.
 
 ---
 
@@ -66,6 +72,7 @@ A logbook entry MUST be created or updated:
 - When a decision or trade-off is made
 
 Each entry MUST record:
+
 - What changed
 - Why it changed
 - Which ticket(s) it relates to
@@ -84,9 +91,9 @@ If a roadmap exists:
 
 ## Enforcement
 
-- Work without a ticket is invalid.
+- Work performed without a ticket is invalid.
 - Completed tickets without logbook entries are incomplete.
-- This skill overrides workflows that attempt to bypass tracking.
+- This skill overrides workflows that attempt to bypass tracking discipline.
 
 ---
 
@@ -96,5 +103,5 @@ This skill exists to ensure:
 
 - Traceability
 - Accountability
-- Decision memory
+- Durable decision memory
 - Smooth handoffs between humans and agents
