@@ -1,153 +1,164 @@
 ---
-description: Produce a comprehensive, project-specific functional testing plan (QA plan) that validates end-to-end user journeys, negative paths, state transitions, and regression risks.
+description: Design a comprehensive QA test plan that translates product intent into explicit, executable test cases.
 ---
 
-1. **Mission**
-   - Create a rigorous testing plan that validates functionality from a human user perspective.
-   - The plan must cover:
-     - end-to-end user journeys
-     - acceptance criteria
-     - negative paths and recovery
-     - state transitions
-     - regression risks
-   - The plan must be suitable for execution by:
-     - a human tester
-     - a developer
-     - an AI agent running tests incrementally
+## Delegated Authority
 
-   ⚠️ **Rules**
-   - Do not assume direct links or developer-only access.
-   - Do not assume seeded data exists unless specified.
-   - Every test must specify preconditions and verification steps.
-   - If requirements are unclear, record open questions instead of guessing.
+This workflow operates under the following mandatory skills:
 
-2. **Inputs & Discovery**
-   - Identify and summarise relevant sources:
-     - product requirements (if available)
-     - existing UI routes/screens
-     - backend endpoints and capabilities
-     - current documentation or known issues
-   - If any source is missing:
-     - proceed with best-effort inventory
-     - record assumptions and unknowns
+- `evidence-and-inference`
+- `execution-specificity`
+- `usability-is-existence`
+- `tickets-and-logbook`
 
-   **Output**
-   - “Inputs, Assumptions, Unknowns” section.
+The workflow MUST defer to these skills and MUST NOT restate or override their rules.
 
-3. **System Under Test (SUT) Inventory**
-   - Produce a structured inventory of:
-     - primary user roles (even if only “user” exists)
-     - key workflows and features
-     - critical data entities and their states
-     - integrations and external dependencies
-   - Identify “high-risk” areas:
-     - payments, auth, permissions, destructive actions, data import/export, background jobs
+---
 
-   **Output**
-   - A SUT overview used to drive test coverage.
+## 1. Mission
 
-4. **User Journey Map**
-   - Define the core user journeys:
-     - onboarding / first-run (cold-start)
-     - primary workflow(s)
-     - configuration / settings journeys
-     - advanced workflows
-   - For each journey:
-     - define the success outcome
-     - list the screens/steps involved (high level)
+Design a QA test plan that converts product intent, requirements, and system behaviour into **explicit, execution-ready test cases**.
 
-   **Output**
-   - A journey map that becomes the backbone of the test plan.
+This workflow is responsible for:
 
-5. **Acceptance Criteria Extraction**
-   - For each feature/journey, define acceptance criteria in testable language:
-     - “Given X, when Y, then Z”
-   - Acceptance criteria must include:
-     - expected UI outcome
-     - expected backend/state outcome
-     - expected persistence outcome (if applicable)
+- Deciding what must be tested
+- Defining how correctness is determined
+- Surfacing ambiguity before execution begins
 
-   **Rule**
-   - If acceptance criteria cannot be derived, record an open question.
+This workflow **does not execute tests**.
 
-6. **Test Case Design (Core)**
-   - For each journey/feature, create test cases in a standard template:
+---
 
-     - `Test ID`
-     - `Title`
-     - `Intent` (what this test proves)
-     - `Preconditions`
-     - `Test Data Setup`
-     - `Steps`
-     - `Expected Results`
-     - `State Changes Verified`
-     - `Failure Modes / What to Watch For`
-     - `Observability` (logs, UI messages, status indicators)
-     - `Priority` (P0 / P1 / P2)
+## 2. Inputs & Context Gathering
 
-   - Include test coverage for:
-     - happy path
-     - negative path (invalid input, missing permissions, missing config)
-     - recovery (retry, undo, safe failure)
-     - concurrency or multi-step timing issues (where relevant)
+Identify and reference all relevant inputs, including:
 
-7. **State-Based Coverage**
-   - Identify critical entity states and transitions (examples):
-     - empty → created → updated → deleted
-     - pending → processing → complete → failed
-     - unauthenticated → authenticated → expired session
-   - Ensure at least one test case validates each critical transition.
+- Product requirements or specs
+- Design documents
+- Acceptance criteria
+- Known constraints or assumptions
+- Existing bug reports or regressions
 
-8. **Cold-Start & First-Run Coverage**
-   - Create a dedicated section for:
-     - brand-new user / empty database
-     - missing configuration
-     - no integrations set up
-     - no content yet created
-   - Ensure the plan tests:
-     - discoverability of “what to do next”
-     - empty states that guide action
-     - setup pathways that a human can find
+All claims about system behaviour MUST comply with `evidence-and-inference`.
 
-9. **Non-Functional Essentials (Only what affects functionality)**
-   - Define checks that directly impact usability and correctness:
-     - accessibility baseline (keyboard navigation, focus, labels)
-     - performance sanity checks for critical flows
-     - error handling and user-safe messaging
-   - Keep this focused on “does it work for humans,” not exhaustive compliance.
+---
 
-10. **Regression Risk Analysis**
-    - Identify what is most likely to break when changes land:
-      - auth flows
-      - routing/navigation
-      - shared components
-      - schema/contract changes
-      - background processing
-    - Define a regression suite:
-      - minimal set of P0 tests that must pass for any release
+## 3. Feature & Capability Inventory
 
-11. **Test Execution Strategy**
-    - Define how these tests will be executed over time:
-      - manual test passes for early stages
-      - automated E2E candidates (later)
-      - what to run per PR vs per release
-    - Explicitly list:
-      - “PR Gate” tests (fast, minimal)
-      - “Release Gate” tests (broader)
+Enumerate all features and behaviours within scope, including:
 
-12. **Deliverables**
-    - Produce:
-      - `docs/qa/TEST_PLAN.md` (single source of truth)
-      - `docs/qa/TEST_CASES.md` (or a directory of cases)
-      - `docs/qa/REGRESSION_SUITE.md`
-      - `docs/qa/OPEN_QUESTIONS.md`
-    - Ensure all documents are structured and copy-paste runnable.
+- Primary user workflows
+- Secondary or edge-case behaviours
+- Configuration paths
+- Error and failure states
+- First-run or cold-start scenarios
 
-13. **Self-Verification Checklist**
-    Before completion, confirm:
-    - Every core journey has tests for happy, negative, and recovery paths.
-    - Preconditions and verification are specified for every test.
-    - Cold-start scenarios are covered.
-    - Regression suite is defined and minimal.
-    - Open questions are recorded, not guessed.
+Features without a discoverable user pathway MUST be flagged per `usability-is-existence`.
 
+---
+
+## 4. Test Surface Definition
+
+For each feature, define the test surface:
+
+- Inputs (user actions, system state, configuration)
+- Outputs (UI changes, data mutations, side effects)
+- Observable signals of success or failure
+
+Explicitly note what is **not** observable and why.
+
+---
+
+## 5. Test Case Design
+
+For each test case, define:
+
+- Test objective
+- Preconditions
+- Step-by-step actions
+- Expected outcomes
+- Evidence to collect (UI state, logs, data)
+
+Test cases MUST meet the specificity requirements enforced by `execution-specificity`.
+
+Vague or interpretive test cases are invalid.
+
+---
+
+## 6. Edge Cases & Failure Modes
+
+Identify:
+
+- Boundary conditions
+- Invalid inputs
+- Interrupted workflows
+- Permission or role-based differences
+- Partial or degraded system states
+
+Each identified risk MUST map to at least one test case or be explicitly deferred.
+
+---
+
+## 7. Acceptance Criteria Mapping
+
+Ensure every test case maps to:
+
+- A requirement
+- An acceptance criterion
+- Or a clearly stated product intent
+
+Unmapped test cases must be justified.
+
+---
+
+## 8. Known Unknowns & Open Questions
+
+Explicitly record:
+
+- Ambiguous requirements
+- Missing information
+- Behaviour that cannot yet be verified
+
+Do NOT resolve these implicitly.
+
+### Output
+
+- `docs/qa/OPEN_QUESTIONS.md`
+
+---
+
+## 9. Test Plan Artifacts
+
+Produce the following artifacts:
+
+- `docs/qa/TEST_PLAN.md` — structured list of test cases
+- `docs/qa/TEST_MATRIX.md` — features × test coverage
+- `docs/qa/OPEN_QUESTIONS.md` — unresolved ambiguities
+
+---
+
+## 10. Execution Contract (Handoff Boundary)
+
+This section defines the **trust boundary** between planning and execution.
+
+The test plan MUST:
+
+- Be runnable without reinterpretation
+- Contain explicit steps and expected outcomes
+- Define how evidence will be collected
+- Surface ambiguities explicitly
+
+Execution is **not permitted** to silently fix, reinterpret, or fill gaps in the plan.
+
+If the plan is insufficient, execution MUST stop and record a blocker.
+
+---
+
+## Completion Criteria
+
+The planning phase is complete when:
+
+- All in-scope features are covered by test cases
+- Test cases meet execution-specificity requirements
+- Unknowns are explicitly documented
+- The plan can be executed verbatim by a separate agent or human

@@ -2,124 +2,211 @@
 description: Audit the frontend from a human UI/UX perspective to identify discoverability, navigability, and usability gaps beyond technical correctness.
 ---
 
-1. **Mission**
-   - Evaluate the frontend as a human user would experience it, not as a developer or AI agent.
-   - Identify functionality that technically exists but is not reasonably discoverable, understandable, or reachable through normal UI interaction.
-   - Surface UX/UI gaps that prevent real users from accessing or using existing features.
+## Delegated Authority
 
-   ⚠️ **Core Rule**:
-   - A feature is **not considered usable** unless at least one realistic interaction pathway exists that a first-time user could discover without prior knowledge or direct links.
+This workflow operates under the following mandatory skills:
 
-2. **Audit Perspective & Assumptions**
-   - Assume the user:
-     - Does not know what features exist in advance.
-     - Does not have access to internal docs or routes.
-     - Starts from visible UI entry points only.
-   - Do not count:
-     - Direct URL access.
-     - Undocumented shortcuts.
-     - Developer-only affordances.
-   - Evaluate both first-time and returning-user scenarios.
+- `usability-is-existence`
+- `evidence-and-inference`
+- `scope-and-direction-guardrails`
+- `execution-specificity`
 
-3. **Inventory Functional Capabilities**
-   - Enumerate all frontend-accessible features and actions, including:
-     - Primary workflows.
-     - Secondary or advanced actions.
-     - Configuration and setup capabilities.
-   - Include features exposed indirectly (e.g. via settings, modals, or secondary panels).
+The workflow MUST defer to these skills and MUST NOT restate or override their rules.
 
-   **Output**:
-   - A complete list of frontend functionality to be audited for usability.
+---
 
-4. **Discoverability Assessment**
-   - For each feature, assess **feature discoverability**:
-     - Can a user reasonably discover that the feature exists?
-     - Is the entry point visible, hinted at, or implied?
-   - Classify discoverability as:
-     - High: clearly visible and intuitive.
-     - Medium: discoverable with exploration.
-     - Low: hidden or requires prior knowledge.
-     - None: no UI signal exists.
+## 1. Mission
 
-   **Rule**:
-   - Features with Low or None discoverability are flagged as UX risks.
+Evaluate the frontend **as a human user would experience it**, not as a developer or agent.
 
-5. **User Interaction Pathway Mapping**
-   - For each feature, map realistic **user interaction pathways**:
-     - Step-by-step sequence a human would follow.
-     - Include prerequisite actions and states.
-   - Explicitly note:
-     - Path length (number of steps).
-     - Decision points.
-     - Points of confusion or ambiguity.
+Goals:
 
-   **Constraints**:
-   - Do not count direct links or deep URLs as valid pathways.
-   - Pathways must start from visible UI elements.
+- Identify functionality that technically exists but is not reasonably discoverable or usable
+- Surface UX/UI gaps that prevent real users from accessing existing features
+- Assess usability based on realistic interaction pathways, not internal knowledge
 
-6. **Information Architecture (IA) Evaluation**
-   - Assess whether features are placed where users would expect them:
-     - Navigation hierarchy.
-     - Settings vs primary UI.
-     - Contextual vs global actions.
-   - Identify:
-     - Misplaced functionality.
-     - Overloaded panels.
-     - Features buried too deeply.
+Usability invariants are enforced by `usability-is-existence`.
 
-   **Output**:
-   - IA mismatches between user mental models and actual placement.
+---
 
-7. **Affordance & Signposting Review**
-   - Evaluate whether the UI communicates:
-     - What actions are possible.
-     - What will happen next.
-   - Identify missing or weak:
-     - Visual affordances.
-     - Labels, hints, or microcopy.
-     - “What now?” cues after actions.
+## 2. Audit Perspective & Assumptions
 
-   **Rule**:
-   - If an action exists but the UI does not suggest it, flag as an affordance failure.
+Assume the user:
 
-8. **Progressive Disclosure Check**
-   - Assess whether complexity is revealed progressively:
-     - Are advanced options hidden until needed?
-     - Are users guided forward instead of overwhelmed?
-   - Identify:
-     - All-or-nothing screens.
-     - Features that require prior configuration with no guidance.
-     - Sudden complexity spikes.
+- Does not know what features exist in advance
+- Does not have access to internal documentation
+- Starts only from visible UI entry points
 
-9. **First-Run & Cold-Start UX Audit**
-   - Evaluate the experience when:
-     - No data exists.
-     - No configuration is complete.
-     - A feature has never been used.
-   - Identify:
-     - Missing entry points.
-     - Empty states with no guidance.
-     - Setup requirements with no obvious start.
+Do NOT count:
 
-   **Rule**:
-   - Any feature that requires setup must expose a clear first-run entry path.
+- Direct URL access
+- Undocumented shortcuts
+- Developer-only affordances
 
-10. **Usability Scoring & Risk Classification**
-    - For each feature, assign:
-      - Discoverability: High / Medium / Low / None
-      - Path viability: Clear / Fragile / Broken
-      - Affordance: Strong / Weak / Missing
-      - First-run support: Yes / Partial / No
-      - UX risk: Low / Medium / High
-    - Summarise patterns across the product.
+Evaluate both first-time and returning-user scenarios.
 
-11. **Gap Identification & Recommendations**
-    - Identify UX/UI gaps, such as:
-      - Missing entry points.
-      - Excessive path length.
-      - Poor signposting.
-      - Misplaced features.
-    - For each gap, recommend:
-      - UI changes (placement, labels, affordances).
-      - Navigation or IA adjustments.
-      - Onboardin
+---
+
+## 3. Inventory Functional Capabilities
+
+Enumerate all frontend-accessible features and actions, including:
+
+- Primary workflows
+- Secondary or advanced actions
+- Configuration and setup capabilities
+- Indirect features (settings, modals, panels)
+
+### Output
+
+- A complete list of frontend functionality subject to usability audit
+
+---
+
+## 4. Discoverability Assessment
+
+For each feature, assess discoverability:
+
+- Can a user reasonably infer that the feature exists?
+- Is the entry point visible, hinted at, or implied?
+
+Classify as:
+
+- High — clearly visible and intuitive
+- Medium — discoverable with exploration
+- Low — hidden or weakly signposted
+- None — no UI signal exists
+
+Features rated Low or None are UX risks.
+
+---
+
+## 5. User Interaction Pathway Mapping
+
+For each feature, map at least one **realistic user pathway**:
+
+- Step-by-step interaction sequence
+- Prerequisites and required states
+- Decision points and ambiguity
+
+Explicitly note:
+
+- Path length
+- Points of confusion
+- Failure modes
+
+Constraints:
+
+- Pathways must start from visible UI
+- Direct links or deep URLs are invalid
+
+---
+
+## 6. Information Architecture (IA) Evaluation
+
+Assess whether features are located where users would expect them:
+
+- Navigation hierarchy
+- Contextual vs global placement
+- Settings vs primary UI
+
+Identify:
+
+- Misplaced functionality
+- Overloaded panels
+- Features buried too deeply
+
+---
+
+## 7. Affordance & Signposting Review
+
+Evaluate whether the UI communicates:
+
+- What actions are possible
+- What will happen next
+
+Flag missing or weak:
+
+- Labels
+- Microcopy
+- Visual affordances
+- “What now?” cues
+
+If an action exists but the UI does not suggest it, flag as an affordance failure.
+
+---
+
+## 8. Progressive Disclosure Check
+
+Assess whether complexity is revealed gradually:
+
+- Advanced options gated until needed
+- Guidance instead of sudden complexity
+
+Identify:
+
+- All-or-nothing screens
+- Unguided configuration requirements
+- Sudden complexity spikes
+
+---
+
+## 9. First-Run & Cold-Start UX Audit
+
+Evaluate the experience when:
+
+- No data exists
+- No configuration is complete
+- A feature has never been used
+
+Identify:
+
+- Missing entry points
+- Empty states with no guidance
+- Setup requirements with no obvious start
+
+Any feature requiring setup MUST expose a clear first-run entry path.
+
+---
+
+## 10. Usability Scoring & Risk Classification
+
+For each feature, assign:
+
+- Discoverability: High / Medium / Low / None
+- Path viability: Clear / Fragile / Broken
+- Affordance: Strong / Weak / Missing
+- First-run support: Yes / Partial / No
+- UX risk: Low / Medium / High
+
+Summarise systemic patterns across the product.
+
+---
+
+## 11. Gap Identification & Recommendations
+
+Identify UX/UI gaps, including:
+
+- Missing entry points
+- Excessive path length
+- Poor signposting
+- Misplaced features
+- Broken first-run experiences
+
+For each gap, recommend:
+
+- UI changes (placement, labels, affordances)
+- Navigation or IA adjustments
+- Onboarding improvements
+
+Recommendations MUST meet the specificity bar enforced by `execution-specificity`.
+
+---
+
+## Completion Criteria
+
+The audit is complete when:
+
+- All features have at least one evaluated user pathway
+- Non-discoverable features are explicitly flagged
+- UX risks are clearly prioritised
+- Findings can be acted on without reinterpretation
