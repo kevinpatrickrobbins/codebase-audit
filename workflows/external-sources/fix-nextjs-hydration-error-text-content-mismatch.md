@@ -1,34 +1,140 @@
 ---
-description: Systematically debug and fix 'Text content does not match server-rendered HTML' errors
+description: Systematically debug and fix “Text content does not match server-rendered HTML” hydration errors in Next.js and React.
 ---
 
-1. **Check for Invalid HTML Nesting**:
-   - The most common cause is invalid HTML, like a `<div>` inside a `<p>` tag.
-   - **React 19 Update:** React 19 provides much better hydration error diffs. Check the console for the exact mismatch location.
-   - **Bad:** `<p><div>Content</div></p>`
-   - **Good:** `<div><div>Content</div></div>` or `<p><span>Content</span></p>`
+## Mission
 
-2. **Handle Random Values (Dates, Math.random)**:
-   - If you render data that changes between server and client (like `new Date()` or `Math.random()`), it will cause a mismatch.
-   - **Fix:** Use a `useEffect` to set the value only on the client.
-   ```tsx
-   const [mounted, setMounted] = useState(false);
-   useEffect(() => setMounted(true), []);
-   if (!mounted) return null; // or a loading skeleton
-   ```
+Resolve hydration errors by ensuring that **the server and client render the same content on the initial render**.
 
-3. **Fix Browser-Only APIs**:
-   - Accessing `window` or `localStorage` during the initial render will fail on the server.
-   - **Fix:** Ensure these are only accessed inside `useEffect` or event handlers.
+Hydration errors occur when the first client render does not exactly match the HTML produced on the server.
 
-4. **Suppress Warning (Last Resort)**:
-   - If you absolutely cannot fix the mismatch (e.g., a timestamp that *must* be dynamic), you can suppress the warning on a specific element.
-   ```tsx
-   <div suppressHydrationWarning>
-     {new Date().toLocaleTimeString()}
-   </div>
-   ```
+---
 
-5. **Pro Tips**:
-   - Use the **React DevTools** Profiler to see exactly what props are changing.
-   - Check your browser extensions; sometimes they inject HTML that messes with hydration (try Incognito mode).
+## Core Principle (Important)
+
+For hydration to succeed:
+
+> The server-rendered markup and the client’s first render **must be deterministic and identical**.
+
+Most fixes reduce sources of non-determinism.
+
+---
+
+## 1. Check for Invalid HTML Nesting (Most Common)
+
+Invalid HTML structure is the most frequent cause.
+
+Examples:
+
+**Bad**
+```html
+<p><div>Content</div></p>
+```
+
+**Good**
+```html
+<p><span>Content</span></p>
+```
+
+or
+
+```html
+<div><div>Content</div></div>
+```
+
+### React 19 Note
+React 19 provides much clearer hydration error diffs.  
+Check the console to identify the exact node where the mismatch occurs.
+
+---
+
+## 2. Eliminate Non-Deterministic Values
+
+Values that change between server and client renders will cause mismatches.
+
+Common offenders:
+- `new Date()`
+- `Math.random()`
+- Locale-dependent formatting
+- Time-based or environment-dependent values
+
+### Client-Only Rendering Pattern
+
+```tsx
+const [mounted, setMounted] = useState(false);
+
+useEffect(() => {
+  setMounted(true);
+}, []);
+
+if (!mounted) return null; // or a skeleton placeholder
+```
+
+⚠️ Use this pattern **sparingly**:
+- It removes content from SSR
+- Overuse can hurt SEO and perceived performance
+
+Prefer deterministic rendering where possible.
+
+---
+
+## 3. Guard Browser-Only APIs
+
+Accessing browser-only APIs during server render will break hydration.
+
+Problematic APIs:
+- `window`
+- `document`
+- `localStorage`
+- `navigator`
+
+### Correct Usage
+
+- Access them only inside `useEffect`
+- Or inside event handlers
+- Or behind explicit environment checks
+
+Never read them during the initial render.
+
+---
+
+## 4. Suppress Hydration Warnings (Last Resort Only)
+
+If a mismatch is unavoidable (e.g. live timestamps), suppress the warning **locally**:
+
+```tsx
+<div suppressHydrationWarning>
+  {new Date().toLocaleTimeString()}
+</div>
+```
+
+Rules:
+- Use sparingly
+- Scope to the smallest possible element
+- Do not suppress entire pages
+
+This hides the warning — it does not fix the mismatch.
+
+---
+
+## 5. Diagnostic Checks (Not Code Fixes)
+
+If the issue persists:
+
+- Test in Incognito mode  
+  (browser extensions sometimes inject DOM nodes)
+- Compare server HTML vs hydrated DOM
+- Use React DevTools to inspect prop changes
+
+These steps help confirm the cause but usually don’t require code changes.
+
+---
+
+## Completion Criteria
+
+This workflow is complete when:
+
+- Hydration warnings no longer appear
+- Server and client renders are deterministic
+- Any remaining dynamic content is intentionally client-only
+- Suppression is used only where strictly necessary
