@@ -1,0 +1,23 @@
+{
+  "name": "code-documentation",
+  "version": "0.1.0",
+  "description": "Produce first-class documentation for any audience across the full lifecycle — author, generate from a codebase, audit, and maintain. Covers READMEs, API/SDK reference, user help & tutorials, troubleshooting, ADRs/RFCs, architecture & diagrams, runbooks, changelogs, docstrings, and llms.txt/AGENTS.md — organized by the Diátaxis mode × audience matrix and emitted as publish-ready Markdown or structured content for Docusaurus, MkDocs, Sphinx, Starlight, Mintlify, or Volume.",
+  "author": {
+    "name": "Kevin Robbins",
+    "email": "kevinpatrickrobbins@gmail.com"
+  },
+  "repository": "https://github.com/REPLACE-WITH-YOUR-GH-USERNAME/code-documentation",
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "docs",
+    "technical-writing",
+    "diataxis",
+    "api-docs",
+    "readme",
+    "changelog",
+    "tutorials",
+    "docs-as-code",
+    "llms-txt"
+  ]
+}

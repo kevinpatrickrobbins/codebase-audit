@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "code-documentation",
+  "description": "First-class documentation for any audience — authored, generated, audited, and maintained.",
+  "owner": {
+    "name": "Kevin Robbins",
+    "email": "kevinpatrickrobbins@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "code-documentation",
+      "description": "Produce first-class documentation across all Diátaxis modes and audiences; author / generate / audit / maintain; output to Markdown or Docusaurus / MkDocs / Sphinx / Starlight / Mintlify / Volume.",
+      "category": "development",
+      "source": "."
+    }
+  ]
+}
