@@ -1,6 +1,6 @@
 ---
 name: help-docs-contract
-description: Defines non-negotiable rules for creating accurate, accessible, and UI-anchored in-app help documentation.
+description: Use when creating or updating in-app help content — tooltips, empty states, contextual panels, help articles — or auditing help coverage, identifiers, and accuracy.
 ---
 
 # Help Docs Contract
@@ -110,6 +110,14 @@ Each help unit MUST record:
   (UI labels, permissions, states, behaviour)
 
 Help that depends on conditional or experimental behaviour MUST be explicitly flagged.
+
+---
+
+## When NOT to Apply
+
+- Developer-facing docs (READMEs, API references) — different audience and conventions
+- Marketing or blog content — persuasion, not instruction
+- Ad-hoc answers in chat — the contract governs shipped help units, not conversation
 
 ---
 

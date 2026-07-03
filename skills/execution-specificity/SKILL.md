@@ -1,6 +1,6 @@
 ---
 name: execution-specificity
-description: Enforces a minimum specificity bar for any plan, task, or artifact claiming to be execution-ready.
+description: Use when writing or reviewing implementation plans, roadmaps, tickets, or task lists that claim to be execution-ready — especially before handing work to another agent or session.
 ---
 
 # Execution Specificity
@@ -79,6 +79,8 @@ Every execution-ready task or phase MUST define:
 
 If “done” cannot be described, the task is not execution-ready.
 
+For tickets specifically, the `tickets-and-logbook` skill defines the concrete body format (Problem / Approach / Dependencies / Acceptance Criteria / Testing) that satisfies these rules — use it rather than inventing a parallel structure.
+
 ---
 
 ### 5. Decomposition Discipline
@@ -90,6 +92,13 @@ Large tasks MUST be decomposed until:
 - Failure modes are understandable
 
 Over-decomposition is allowed; under-decomposition is not.
+
+---
+
+## When NOT to Apply
+
+- Brainstorms, option surveys, and early drafts that don't claim execution-readiness — label them as such instead of specifying them prematurely
+- Single-step tasks where the "plan" is the action itself
 
 ---
 

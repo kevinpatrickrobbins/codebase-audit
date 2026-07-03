@@ -1,14 +1,9 @@
 ---
-name: blog-content-pipeline
+name: content-creator
 description: >
-  An agentic blog article content creation pipeline that manages the full lifecycle of blog content
-  from ideation through publication tracking. Uses a three-document system: an Ideas Backlog for
-  brainstorming and developing article ideas, an Approved Queue for greenlit articles ready for
-  production, and a Published Tracker for completed articles with performance notes. Use this skill
-  whenever the user wants to brainstorm blog topics, manage a content calendar, plan editorial
-  content, generate article ideas, review or approve content ideas, track blog article status,
-  build a content pipeline, or manage any aspect of blog content production workflow. Also trigger
-  when the user mentions "content calendar", "editorial calendar", "blog ideas", "article pipeline",
+  Use when the user wants to brainstorm blog topics, generate or score article ideas,
+  review/approve content ideas, track article status, or manage editorial planning — including
+  mentions of "content calendar", "editorial calendar", "blog ideas", "article pipeline",
   "content backlog", or "publishing schedule".
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: tickets-and-logbook
-description: Enforces disciplined work tracking through a project's ticket source and a development logbook across sustained or multi-step work. Specifies the exact ticket body format, status lifecycle, and LOGBOOK.md conventions used across all projects.
+description: Use when doing sustained or multi-step work in any project — feature work, refactors, investigations, or anything touching multiple files or sessions. Defines the ticket body format, status lifecycle, and LOGBOOK.md conventions used across all projects.
 ---
 
 # Tickets and Logbook
@@ -80,6 +80,8 @@ Depends on: T-N — reason   (or "—")
 
 **Title format:** Short imperative title. The ticket source assigns its own identifier (Airtable record ID, Linear ID, GitHub issue number); don't prefix the title with it.
 
+**References:** `T-N` throughout this skill is a placeholder for the source's native reference — `#N` for GitHub Issues, the issue key for Linear, the record's primary field for Airtable. Use the native form in Dependencies, logbook entries, and commit messages.
+
 **Categorisation:** Every ticket MUST carry exactly one thematic tag and one status tag — implemented as Airtable single-selects, Linear labels, GitHub labels, or markdown front-matter depending on the source.
 
 **Notes:** When a significant decision or finding changes a ticket mid-flight, add a comment / activity entry rather than editing the body. The body is the original spec; comments are the decision log.
@@ -88,7 +90,7 @@ Depends on: T-N — reason   (or "—")
 
 ### 3. Status Lifecycle
 
-Valid transitions (universal across sources):
+Valid statuses (universal across sources). Normal flow is `proposed` → `ready` → `in-progress` → `closed`, with `blocked` reachable from any active state:
 
 | Status | Meaning |
 |---|---|

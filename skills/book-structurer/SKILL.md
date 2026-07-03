@@ -59,8 +59,10 @@ Stop and tell the user the extraction failed — the PDF likely needs re-process
 Run the cleaning script to strip extraction artifacts and produce a single clean text file:
 
 ```bash
-python3 /path/to/skill/scripts/clean.py /path/to/raw-extracted.json /home/claude/cleaned.txt
+python /path/to/skill/scripts/clean.py /path/to/raw-extracted.json ./cleaned.txt
 ```
+
+(Write `cleaned.txt` to a writable working directory — `/home/claude/` on claude.ai containers, the project or temp directory when running locally.)
 
 This script:
 - Joins all chunks into continuous text
@@ -117,7 +119,7 @@ This is where LLM analysis is needed. The structure of books varies enormously, 
 If the text is clean enough, you can also run the structure detection script as an aid:
 
 ```bash
-python3 /path/to/skill/scripts/detect_structure.py /home/claude/cleaned.txt
+python /path/to/skill/scripts/detect_structure.py ./cleaned.txt
 ```
 
 This script does regex-based detection of common chapter patterns and outputs candidates. Use it as a starting point and verify/adjust with your own analysis.
@@ -182,7 +184,7 @@ After generating the structured markdown:
 1. Check the chapter count matches what was detected in Stage 3
 2. Spot-check a few chapters for completeness — are there obvious gaps where content was lost?
 3. Note any sections that seem incomplete or garbled
-4. Save the final output to `/mnt/user-data/outputs/[book-title-slug].md`
+4. Save the final output as `[book-title-slug].md` to the conversation's output location (`/mnt/user-data/outputs/` on claude.ai; the project or working directory when running locally)
 5. Present the file to the user with a brief summary:
    - Number of chapters found
    - Any quality issues or gaps detected

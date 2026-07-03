@@ -1,6 +1,6 @@
 ---
 name: usability-is-existence
-description: Defines usability as the existence of at least one realistic, discoverable interaction pathway for a first-time user.
+description: Use when assessing feature completeness, auditing UX or onboarding, or judging whether a feature is "done" — especially gap analyses, SOTA comparisons, and first-run/cold-start reviews.
 ---
 
 # Usability Is Existence
@@ -57,6 +57,14 @@ If no such pathway exists:
   - A discoverability gap
 
 Technical existence alone is insufficient.
+
+---
+
+## When NOT to Apply
+
+- Internal/admin tooling deliberately URL- or permission-gated for a known audience
+- APIs, CLIs, and SDKs — there, documentation IS the interaction pathway; judge doc discoverability instead
+- Features explicitly scoped as hidden (feature-flagged betas, staged rollouts) — flag the gate, not the feature
 
 ---
 

@@ -71,7 +71,7 @@ Use this skill when reviewing, locking, or cross-checking architecture contracts
 
 - [ ] Do all file paths in the contract resolve to actual files in the current repo structure?
 - [ ] Have generic `{product}` or `{name}` placeholders been resolved to actual paths where the product is known?
-- [ ] Have directory names been updated after any repo renames (e.g., `apps/product-volume/` → `apps/web-tenant/`)?
+- [ ] Have directory names been updated after any repo renames (e.g., `apps/old-product-name/` → `apps/web-tenant/`)?
 
 ---
 
@@ -99,7 +99,7 @@ Use this skill when reviewing, locking, or cross-checking architecture contracts
 
 - [ ] Are all entitlement keys named after modules or capability flags — not products?
   - ✅ `announcement-server-module`, `customDomains`, `aiAltText`
-  - ❌ `atlas-module`, `profolio-module`, `hullabaloo-module`
+  - ❌ `product-a-module`, `flagship-module`, `acme-module` (named after products, not capabilities)
 - [ ] Does any module code assume or hardcode a specific product context?
 
 ---
@@ -121,7 +121,7 @@ Use this skill when reviewing, locking, or cross-checking architecture contracts
 
 ## 13. SEO / link policy
 
-- [ ] Do outbound links from Volume-generated content use `rel="nofollow"` where link equity should NOT pass, and omit it where it should?
+- [ ] Do outbound links from product-generated content use `rel="nofollow"` where link equity should NOT pass, and omit it where it should?
 - [ ] Is the attribution link policy explicitly stated (pass equity vs. suppress)?
 
 ---

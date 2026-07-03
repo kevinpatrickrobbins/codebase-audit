@@ -49,6 +49,8 @@ python scripts/with_server.py \
   -- python your_automation.py
 ```
 
+(On Windows, run these through Git Bash or adapt quoting for PowerShell; write screenshots to a local path like `./inspect.png` rather than `/tmp/`.)
+
 To create an automation script, include only Playwright logic (servers are managed automatically):
 ```python
 from playwright.sync_api import sync_playwright

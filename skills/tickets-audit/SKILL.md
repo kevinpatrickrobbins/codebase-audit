@@ -132,6 +132,8 @@ Two tickets that describe essentially the same work surface waste backlog real e
 
 #### Detection signals
 
+Field names below follow the project's schema — the examples use Airtable-flavored names (`Scope`, `Deliverable`, `Group`, `Detected by`). When auditing another source, map to its equivalents (canonical schema: `Problem`, `Approach`, `Acceptance Criteria`, thematic label), same as dimension 1's concept-over-name rule.
+
 For each candidate pair (or cluster), score on:
 
 1. **Same `Group` / area / theme.** Gating filter — only compare tickets in the same Group. Cross-group comparisons explode the search space and rarely surface real duplicates.

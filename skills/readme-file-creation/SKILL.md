@@ -1,5 +1,5 @@
 ---
-name: antigravity-readme
+name: readme-file-creation
 description: Analyze a repository and generate a state-of-the-art README.md file. Use when user wants to create or update a README for their project, repository, or codebase. Triggers include requests to "create/write/generate/update a README", "document my repo", "make a README", or "I need documentation for my project". This skill scans the repository structure, analyzes code files, identifies key components, and produces a comprehensive, professional README following modern best practices.
 ---
 
@@ -49,6 +49,8 @@ find [repo_path] -type f -name "README*" -o -name "package.json" -o -name "requi
 # Get general structure (limit depth for large repos)
 tree -L 3 [repo_path] || find [repo_path] -maxdepth 3 -type d
 ```
+
+(`find`/`tree` are POSIX commands — on Windows run them in Git Bash, or use the agent's file-search tools such as Glob instead.)
 
 Look for key indicators:
 - Package/dependency files (package.json, requirements.txt, Cargo.toml, go.mod, etc.)

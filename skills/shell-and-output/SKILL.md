@@ -1,21 +1,25 @@
 ---
 name: shell-and-output
-description: Deterministic CLI execution on Windows PowerShell 7.5.4 with reliable output capture, exit-code verification, and failure-pattern scanning.
-version: 1.0.0
+description: Use when running CLI commands in a harness WITHOUT reliable output capture — no built-in stdout/stderr or exit-code reporting. Not needed in Claude Code, whose shell tools already capture output and exit codes.
+version: 1.1.0
 platform:
   os: windows
   shell: pwsh
-  powershell_version: "7.5.4"
+  powershell_version: "7+"
 entrypoints:
   module: scripts/ShellOutput.psm1
   runner: scripts/run-logged.ps1
 ---
 
-# Shell and Output (PowerShell 7.5.4)
+# Shell and Output (PowerShell 7+)
+
+## Applicability
+
+This skill targets harnesses whose shell execution does NOT reliably return stdout/stderr and exit codes — custom runners, minimal agent loops, or wrappers that swallow output. **If the harness's shell tool already reports output and exit codes deterministically — Claude Code's Bash and PowerShell tools do — this skill does not apply. Use the native tools directly; the logging protocol below would only add cost.**
 
 ## Purpose
 
-Ensure all CLI work is deterministic and verifiable on Windows PowerShell 7.5.4.
+Ensure all CLI work is deterministic and verifiable on Windows PowerShell 7+.
 
 This skill exists to prevent false positives, silent failures, and ambiguous shell execution results.
 
@@ -33,7 +37,7 @@ This skill is **authoritative**.
 
 ## Preconditions
 
-- PowerShell version: **7.5.4**
+- PowerShell version: **7+**
 - Operating system: **Windows**
 - Repository root is the current working directory unless otherwise stated
 
@@ -122,9 +126,9 @@ For every meaningful command, the agent MUST report:
 
 ## PowerShell Implementation
 
-- Import module:
+- Import the module from this skill's own `scripts/` directory (resolve the skill root from wherever this skill is installed):
   ```powershell
-  Import-Module ./global_skills/shell-output-ps754/scripts/ShellOutput.psm1
+  Import-Module "<skill-root>/shell-and-output/scripts/ShellOutput.psm1"
   ```
 
 - Primary execution helper:

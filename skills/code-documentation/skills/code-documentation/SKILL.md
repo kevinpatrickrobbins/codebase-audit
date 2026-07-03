@@ -8,7 +8,7 @@ version: 0.1.0
 
 Author, generate, audit, and maintain documentation that a discerning reader of *this exact product* could use to finish their task — where every statement is true of the current code. This skill is a **decision engine, not a template library**: it resolves *who reads this and what job they're doing*, picks the *one Diátaxis mode* that serves that job, grounds every claim in the *real code*, and emits *publish-ready, structured* output.
 
-`${CLAUDE_PLUGIN_ROOT}` is the plugin root. All reference modules live under `${CLAUDE_PLUGIN_ROOT}/skills/code-documentation/references/`. **Read a module's reference file before producing that artifact** — the references carry the templates, per-language/per-generator specifics, and quality criteria.
+`${CLAUDE_PLUGIN_ROOT}` is the plugin root. All reference modules live under `${CLAUDE_PLUGIN_ROOT}/skills/code-documentation/references/` — equivalently, the `references/` directory next to this SKILL.md (use the relative path when installed standalone rather than as a plugin). **Read a module's reference file before producing that artifact** — the references carry the templates, per-language/per-generator specifics, and quality criteria.
 
 ---
 

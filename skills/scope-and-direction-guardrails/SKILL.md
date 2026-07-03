@@ -1,4 +1,9 @@
-# Skill: scope-and-direction-guardrails
+---
+name: scope-and-direction-guardrails
+description: Use when investigating, fixing, or improving an existing codebase — any task where refactoring temptation, scope creep, or architectural drift could exceed what was actually asked.
+---
+
+# Scope and Direction Guardrails
 
 This skill enforces constraints on **project direction, scope, and refactoring behaviour**.
 

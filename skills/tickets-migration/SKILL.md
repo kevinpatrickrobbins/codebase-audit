@@ -104,7 +104,7 @@ Use `gh issue create`:
 
 ```bash
 gh issue create \
-  --title "TICKET-NNNN: <title>" \
+  --title "<title>" \
   --label "<thematic>,<status>" \
   --body "$(cat <<'EOF'
 ...body...
