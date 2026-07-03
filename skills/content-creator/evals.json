@@ -1,0 +1,23 @@
+{
+  "skill_name": "blog-content-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to start a blog about sustainable living for urban millennials. Help me set up my content pipeline and brainstorm some initial article ideas.",
+      "expected_output": "Should create all three pipeline documents (ideas backlog, approved queue, published tracker), ask about content pillars and publishing cadence, then generate 5-10 diverse article ideas using at least one ideation strategy, with each idea having a complete idea card with all required fields populated.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I have about 15 ideas in my content backlog. Can you help me review them and decide which ones to approve for writing? I want to focus on ideas that will drive organic search traffic.",
+      "expected_output": "Should read the existing ideas backlog, present each idea with a scorecard using the 5 criteria (strategic fit, audience value, effort vs impact, timeliness, uniqueness), recommend approve/defer/reject for each, and move approved items to the approved queue with target dates and production fields added.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What should I write next? I've got 6 articles approved but I'm not sure which one to tackle first. I also just published my article on composting in apartments — can you log that?",
+      "expected_output": "Should read the approved queue, recommend a specific next article with reasoning based on deadlines/priority/clustering/seasonality, then move the composting article from the approved queue to the published tracker with all publication fields, and update the queue counts.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "[Organization Name]",
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.png",
+    "sameAs": [
+        "https://facebook.com/organization",
+        "https://twitter.com/organization",
+        "https://linkedin.com/company/organization"
+    ],
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-000-000-0000",
+        "contactType": "customer service"
+    }
+}
