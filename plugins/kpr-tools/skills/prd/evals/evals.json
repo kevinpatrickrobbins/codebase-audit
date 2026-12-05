@@ -1,0 +1,33 @@
+{
+  "skill_name": "prd",
+  "evals": [
+    {
+      "id": 0,
+      "mode": "A — Concept (interview)",
+      "prompt": "I want to build an app where freelancers can log time per project and automatically generate a PDF invoice at the end of the month. Web-based to start, maybe a mobile app later. Can you spec this out into a PRD?",
+      "expected_output": "definition.md + roadmap.md in docs/architecture/01-product/. Should ask a focused round of interview questions first (problem/user/success/scope/constraints), not dump a generic template. Output specific to freelance time-tracking + invoicing.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "mode": "C — Research (SOTA synthesis)",
+      "prompt": "Write a PRD for a podcast hosting platform. Research what the best services in the industry actually offer and what real users love and complain about, and make it something potential users would drool over.",
+      "expected_output": "definition.md + roadmap.md + market-analysis.md. Real competitor sweep (Buzzsprout, Transistor, Captivate, Spotify for Podcasters, etc.), a feature matrix, real user sentiment (not invented), features tagged table-stakes/differentiator/gap, sources cited. Aspirational but grounded.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "mode": "B — Conversation (transcribe + mine)",
+      "prompt": "Here's a transcript of our team's planning call for an internal expense tool. Turn it into a PRD. Transcript: C:\\Users\\KPR\\.claude\\skills\\prd-workspace\\fixtures\\planning-call-transcript.md",
+      "expected_output": "definition.md + roadmap.md. Must correctly separate DECIDED (receipts-first, third-party OCR, mobile capture + web reconciliation, soft $100 flag) from OPEN (React Native vs separate apps, IRS mileage rate) from DISMISSED/PARKED (automatic GPS mileage, QuickBooks sync, full approval workflows — these go in non-goals/future with rationale). Should NOT treat parked items as MVP requirements.",
+      "files": ["C:\\Users\\KPR\\.claude\\skills\\prd-workspace\\fixtures\\planning-call-transcript.md"]
+    },
+    {
+      "id": 3,
+      "mode": "A — Concept (non-software)",
+      "prompt": "I want to start a subscription box for independent coffee shop owners — they'd get curated samples of specialty beans from small roasters every month, plus tasting notes and sourcing info. Help me turn this into a proper PRD.",
+      "expected_output": "definition.md + roadmap.md. Tests non-software adaptation: 'tech constraints' should become production/sourcing/logistics constraints; non-functional requirements adapted to a physical-product/service context (quality standards, fulfillment capacity) rather than uptime/WCAG. Should not force software framing onto a physical product.",
+      "files": []
+    }
+  ]
+}

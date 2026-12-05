@@ -1,0 +1,12 @@
+{
+  "name": "agent-tools",
+  "owner": { "name": "Kevin Patrick Robbins" },
+  "metadata": { "description": "Kevin's skills and commands for Claude Code" },
+  "plugins": [
+    {
+      "name": "kpr-tools",
+      "source": "./plugins/kpr-tools",
+      "description": "coding-run, codebase audit, ticket, planning and docs skills for every repo, local and cloud."
+    }
+  ]
+}

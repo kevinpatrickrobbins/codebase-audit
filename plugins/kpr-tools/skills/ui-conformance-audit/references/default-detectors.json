@@ -1,0 +1,53 @@
+{
+  "_comment": "Universal detectors — useful in any JSX/TSX + CSS codebase without knowing the target repo's own token or component names. Copy the ones that apply into the working config (skip any whose appliesTo language isn't used in the target repo, e.g. drop the CSS-only ones for a CSS-in-JS or Tailwind-only repo with no .css files). See SKILL.md §Phase 2 for the repo-specific detectors you still need to add (raw palette colors, raw type scale, raw radius/shadow, legacy theme classes) — those need the target's own token vocabulary substituted in and have no safe generic default.",
+
+  "rawElements": [
+    { "id": "raw-button", "cat": "raw-element", "target": "a button primitive, if one exists", "pattern": "<button(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-input", "cat": "raw-element", "target": "an input/checkbox/radio/toggle primitive, if one exists", "pattern": "<input(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-select", "cat": "raw-element", "target": "a select primitive, if one exists", "pattern": "<select(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-textarea", "cat": "raw-element", "target": "a textarea primitive, if one exists", "pattern": "<textarea(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-table", "cat": "raw-element", "target": "a table primitive, if one exists", "pattern": "<table(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-details", "cat": "raw-element", "target": "an accordion/collapse primitive, if one exists", "pattern": "<details(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-summary", "cat": "raw-element", "target": "an accordion/collapse primitive, if one exists", "pattern": "<summary(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-dialog", "cat": "raw-element", "target": "a dialog/modal primitive, if one exists", "pattern": "<dialog(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-progress", "cat": "raw-element", "target": "a progress-bar primitive, if one exists", "pattern": "<progress(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-label", "cat": "raw-element", "target": "a label/field primitive, if one exists", "pattern": "<label(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-hr", "cat": "raw-element", "target": "a divider primitive, if one exists", "pattern": "<hr(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-fieldset", "cat": "raw-element", "target": "a fieldset primitive, if one exists", "pattern": "<fieldset(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-legend", "cat": "raw-element", "target": "a fieldset primitive, if one exists", "pattern": "<legend(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-optgroup", "cat": "raw-element", "target": "a select primitive, if one exists", "pattern": "<optgroup(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-heading", "cat": "raw-element", "target": "a heading/typography primitive, if one exists", "pattern": "<h[1-6](?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-styled-link", "cat": "raw-element", "target": "a link primitive, if one exists", "pattern": "<a\\s[^>]*className=", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-img", "cat": "raw-element", "target": "an image primitive or the framework's own optimized-image component", "pattern": "<img(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "raw-list", "cat": "raw-element", "target": "a list primitive, if one exists", "pattern": "<(ul|ol|dl)(?=[\\s/>])", "flags": "g", "appliesTo": "code" },
+    { "id": "inline-svg-icon", "cat": "raw-element", "target": "an icon-library component or icon primitive", "pattern": "<svg(?=[\\s/>])", "flags": "g", "appliesTo": "code" }
+  ],
+
+  "rawValues": [
+    { "id": "arbitrary-color-literal", "cat": "raw-color", "target": "a design token", "pattern": "\\b[a-z-]+-\\[#[0-9a-fA-F]{3,8}\\]", "flags": "g", "appliesTo": "code" },
+    { "id": "arbitrary-length-literal", "cat": "raw-spacing", "target": "a spacing/size token", "pattern": "\\b[a-z-]+-\\[-?\\d+(?:\\.\\d+)?(?:px|rem|em|vh|vw|ch|%)\\]", "flags": "g", "appliesTo": "code" },
+    { "id": "hex-literal-in-source", "cat": "raw-color", "target": "a token var() or the typed token map", "pattern": "[\"'`]#[0-9a-fA-F]{3,8}[\"'`]|:\\s*\"#[0-9a-fA-F]{3,8}\"", "flags": "g", "appliesTo": "code" },
+    { "id": "rgb-hsl-literal-in-source", "cat": "raw-color", "target": "a token var() or the typed token map", "pattern": "\\b(?:rgba?|hsla?)\\(\\s*\\d", "flags": "g", "appliesTo": "code" },
+    { "id": "hex-literal-in-css", "cat": "raw-color", "target": "var(--your-token-prefix-*)", "pattern": "#[0-9a-fA-F]{3,8}\\b", "flags": "g", "appliesTo": "css" },
+    { "id": "rgb-hsl-literal-in-css", "cat": "raw-color", "target": "var(--your-token-prefix-*)", "pattern": "\\b(?:rgba?|hsla?)\\(\\s*[\\d.]", "flags": "g", "appliesTo": "css" },
+    { "id": "raw-px-length-in-css", "cat": "raw-spacing", "target": "var(--your-spacing-token-*)", "pattern": ":\\s*[^;{}]*?\\b\\d+(?:\\.\\d+)?px\\b", "flags": "g", "appliesTo": "css" },
+    { "id": "hardcoded-font-stack-in-css", "cat": "raw-typography", "target": "var(--your-font-token)", "pattern": "font-family\\s*:\\s*(?!var\\()", "flags": "g", "appliesTo": "css" }
+  ],
+
+  "inlineStyleAndHtmlStrings": [
+    { "id": "inline-style-with-literal", "cat": "inline-style", "target": "a utility class + token, or a genuine CSS custom property", "pattern": "style=\\{\\{[^}]*?(?:\\d+px|#[0-9a-fA-F]{3,8})", "flags": "g", "appliesTo": "code" },
+    { "id": "inline-style-any", "cat": "inline-style", "target": "review: token var() or a utility class", "pattern": "style=\\{\\{", "flags": "g", "appliesTo": "code" },
+    { "id": "dangerously-set-inner-html", "cat": "html-string", "target": "a real component render, or a documented/sanitized exception", "pattern": "dangerouslySetInnerHTML", "flags": "g", "appliesTo": "code" },
+    { "id": "inner-html-assignment", "cat": "html-string", "target": "a real component render", "pattern": "\\.innerHTML\\s*=", "flags": "g", "appliesTo": "code" },
+    { "id": "html-in-template-literal", "cat": "html-string", "target": "a component, or a documented server-render exception", "pattern": "`[^`]*<(?:div|span|section|table|tr|td|p|a|ul|li|button|h[1-6]|img|style|body|html)\\b", "flags": "g", "appliesTo": "code" },
+    { "id": "style-tag-or-css-string", "cat": "html-string", "target": "a shared stylesheet or CSS module", "pattern": "<style(?=[\\s>])", "flags": "g", "appliesTo": "code" }
+  ],
+
+  "antiPatterns": [
+    { "id": "hand-rolled-dismiss-listener", "cat": "anti-pattern", "target": "the framework's dropdown/popover/menu primitive (usually Radix- or headless-UI-backed) for automatic focus-trap + outside-click + Escape handling", "pattern": "addEventListener\\(\\s*[\"'](?:click|mousedown|pointerdown)[\"']", "flags": "g", "appliesTo": "code" },
+    { "id": "fixed-inset-0-click-catcher", "cat": "anti-pattern", "target": "the framework's dropdown/popover/menu primitive", "pattern": "fixed\\s+inset-0", "flags": "g", "appliesTo": "code" },
+    { "id": "arbitrary-z-index", "cat": "anti-pattern", "target": "a named z-index scale, if one exists", "pattern": "\\bz-\\[?\\d+\\]?\\b", "flags": "g", "appliesTo": "code" },
+    { "id": "important-in-css", "cat": "anti-pattern", "target": "specificity via layer ordering or a token, not !important", "pattern": "!important", "flags": "g", "appliesTo": "css" },
+    { "id": "var-with-fallback", "cat": "anti-pattern", "target": "review — a fallback can be a legitimate structural guard (SSR, an isolated iframe) or a sign the token was never actually wired up; don't assume either without reading the surrounding code", "pattern": "var\\(\\s*--[a-z0-9-]+\\s*,", "flags": "g", "appliesTo": "css" }
+  ]
+}

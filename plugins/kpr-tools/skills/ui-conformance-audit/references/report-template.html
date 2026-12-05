@@ -1,0 +1,314 @@
+<!--
+ui-conformance-audit report template.
+
+This is a starting point for the Artifact tool's file_path, not a
+fill-in-the-blanks form to leave mechanical. Replace every {{PLACEHOLDER}}
+with real content, DELETE any section that doesn't apply to this repo
+(e.g. "Two-DS boundary" only applies if the target actually has two
+parallel design-token systems the way Volume does), and feel free to add
+sections a specific audit needs that aren't templated here. The CSS
+below is intentionally repo-neutral (no brand colors, generic token
+names) — reuse it as-is; the content is what needs to be specific.
+
+Before writing the real file: load the artifact-design skill (required
+before any Artifact publish) and treat this file's own existing design
+as "honor what's already there" — extend it, don't restyle it, unless
+the target repo's own established visual language calls for something
+different.
+-->
+<title>{{REPO_NAME}} — Primitive &amp; Token Conformance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root{
+  --ground:#F1F2F0; --surface:#FBFBFA; --sunken:#E5E8E5; --raised:#FFFFFF;
+  --line:#D8DCD8; --line-soft:#E6E9E6; --line-strong:#BFC6C2;
+  --ink:#16211F; --ink-2:#3C4A47; --ink-3:#66746F;
+  --accent:#0E6E62; --accent-soft:#DDECE8; --accent-line:#9CC9C0;
+  --legacy:#6E6285; --legacy-soft:#E8E4EE;
+  --crit:#A3341F; --crit-soft:#F6E3DE;
+  --warn:#8A5F0C; --warn-soft:#F6EBD6;
+  --ok:#2C6E3F;   --ok-soft:#DFEDE2;
+  --info:#2B5C86; --info-soft:#DEE9F3;
+  --shadow:0 1px 2px rgba(22,33,31,.06), 0 6px 20px -12px rgba(22,33,31,.24);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Archivo","Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1312; --surface:#161C1B; --sunken:#0A0E0D; --raised:#1C2322;
+    --line:#2A3432; --line-soft:#222A29; --line-strong:#3C4846;
+    --ink:#E7EBE9; --ink-2:#B3BEBB; --ink-3:#869591;
+    --accent:#54C6B4; --accent-soft:#122E2A; --accent-line:#255B53;
+    --legacy:#B0A2CB; --legacy-soft:#241F30;
+    --crit:#E58A72; --crit-soft:#331A14;
+    --warn:#DBA84A; --warn-soft:#302411;
+    --ok:#78C08D;   --ok-soft:#142A1B;
+    --info:#7FB3DC; --info-soft:#132430;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px -14px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1312; --surface:#161C1B; --sunken:#0A0E0D; --raised:#1C2322;
+  --line:#2A3432; --line-soft:#222A29; --line-strong:#3C4846;
+  --ink:#E7EBE9; --ink-2:#B3BEBB; --ink-3:#869591;
+  --accent:#54C6B4; --accent-soft:#122E2A; --accent-line:#255B53;
+  --legacy:#B0A2CB; --legacy-soft:#241F30;
+  --crit:#E58A72; --crit-soft:#331A14;
+  --warn:#DBA84A; --warn-soft:#302411;
+  --ok:#78C08D;   --ok-soft:#142A1B;
+  --info:#7FB3DC; --info-soft:#132430;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px -14px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px 96px;}
+.mast{border-bottom:1px solid var(--line); padding:44px 0 28px; margin-bottom:36px; display:flex; flex-direction:column; gap:14px;}
+.kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:10px 18px;}
+.kicker b{color:var(--accent); font-weight:600;}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(30px,4.6vw,46px); line-height:1.08; letter-spacing:-.022em; margin:0; text-wrap:balance;}
+.dek{max-width:66ch; color:var(--ink-2); font-size:17px; margin:0;}
+.stats{display:grid; gap:1px; background:var(--line); grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--line); border-radius:3px; overflow:hidden; margin:0 0 40px;}
+.stat{background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:3px;}
+.stat .n{font-family:var(--display); font-weight:700; font-size:26px; font-variant-numeric:tabular-nums; line-height:1.1; letter-spacing:-.02em;}
+.stat .l{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);}
+.stat.hot .n{color:var(--crit);} .stat.good .n{color:var(--ok);}
+section{margin:0 0 52px; scroll-margin-top:20px;}
+h2{font-family:var(--display); font-weight:600; font-size:23px; letter-spacing:-.012em; margin:0 0 6px; padding-bottom:9px; border-bottom:2px solid var(--ink); display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;}
+h2 .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:400; border:1px solid var(--line-strong); padding:2px 7px; border-radius:2px;}
+h3{font-family:var(--display); font-weight:600; font-size:16.5px; letter-spacing:-.005em; margin:30px 0 8px;}
+h4{font-family:var(--mono); font-weight:600; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin:24px 0 6px;}
+p{max-width:76ch; margin:10px 0;} .lead{color:var(--ink-2); margin-top:12px;}
+ul,ol{max-width:76ch; padding-left:20px;} li{margin:5px 0;}
+a{color:var(--accent); text-underline-offset:2px;}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:2px;}
+.tw{overflow-x:auto; border:1px solid var(--line); border-radius:3px; background:var(--surface); margin:14px 0 6px;}
+table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:640px;}
+thead th{background:var(--sunken); text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--line); white-space:nowrap;}
+tbody td{padding:8px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+tbody tr:last-child td{border-bottom:0;} tbody tr:hover{background:var(--sunken);}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:12.5px; white-space:nowrap;}
+tfoot td{padding:9px 12px; border-top:1px solid var(--line-strong); font-weight:600; background:var(--sunken); font-variant-numeric:tabular-nums;}
+code,.mono{font-family:var(--mono); font-size:.86em; background:var(--sunken); padding:1px 5px; border-radius:2px; border:1px solid var(--line-soft); white-space:nowrap;}
+td code{background:transparent; border:0; padding:0; white-space:normal; word-break:break-word;}
+.path{font-family:var(--mono); font-size:12px; color:var(--ink-2); word-break:break-all;}
+caption{caption-side:bottom; text-align:left; font-size:12.5px; color:var(--ink-3); padding:8px 12px 2px; font-style:italic;}
+tr[data-sev]{border-left:3px solid transparent;} tr[data-sev] td:first-child{position:relative;}
+tr[data-sev="crit"] td:first-child::before,tr[data-sev="warn"] td:first-child::before,tr[data-sev="info"] td:first-child::before,tr[data-sev="ok"] td:first-child::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px;}
+tr[data-sev="crit"] td:first-child::before{background:var(--crit);} tr[data-sev="warn"] td:first-child::before{background:var(--warn);}
+tr[data-sev="info"] td:first-child::before{background:var(--info);} tr[data-sev="ok"] td:first-child::before{background:var(--ok);}
+.chip{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; padding:2px 6px; border-radius:2px; border:1px solid transparent; white-space:nowrap;}
+.chip.crit{background:var(--crit-soft); color:var(--crit); border-color:var(--crit);} .chip.warn{background:var(--warn-soft); color:var(--warn); border-color:var(--warn);}
+.chip.ok{background:var(--ok-soft); color:var(--ok); border-color:var(--ok);} .chip.info{background:var(--info-soft); color:var(--info); border-color:var(--info);}
+.chip.legacy{background:var(--legacy-soft); color:var(--legacy); border-color:var(--legacy);} .chip.plain{background:var(--sunken); color:var(--ink-3); border-color:var(--line-strong);}
+.note{border:1px solid var(--line); border-left:4px solid var(--accent); background:var(--surface); padding:14px 18px; border-radius:3px; margin:18px 0; box-shadow:var(--shadow);}
+.note.crit{border-left-color:var(--crit);} .note.warn{border-left-color:var(--warn);} .note.ok{border-left-color:var(--ok);}
+.note > :first-child{margin-top:0;} .note > :last-child{margin-bottom:0;} .note h3{margin-top:0;}
+.ei{display:grid; gap:0; border:1px solid var(--line); border-radius:3px; overflow:hidden; margin:16px 0; background:var(--surface);}
+.ei > div{padding:12px 16px; display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;}
+.ei > div + div{border-top:1px solid var(--line-soft);}
+.ei .lab{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; padding-top:3px; white-space:nowrap;}
+.ei .e .lab{color:var(--ok);} .ei .i .lab{color:var(--info);} .ei p{margin:0; max-width:none; font-size:14.5px;}
+pre{font-family:var(--mono); font-size:12.5px; line-height:1.6; background:var(--sunken); border:1px solid var(--line); border-radius:3px; padding:12px 14px; overflow-x:auto; margin:12px 0;}
+details{border:1px solid var(--line); border-radius:3px; background:var(--surface); padding:0; margin:14px 0;}
+summary{cursor:pointer; padding:11px 16px; font-family:var(--display); font-weight:600; font-size:14.5px;}
+details[open] summary{border-bottom:1px solid var(--line-soft);} .details-body{padding:4px 16px 14px;}
+.toc{border:1px solid var(--line); background:var(--surface); border-radius:3px; padding:16px 20px; margin:0 0 44px; box-shadow:var(--shadow);}
+.toc ol{columns:2; column-gap:36px; margin:8px 0 0; padding-left:18px; font-size:14px;} .toc li{margin:3px 0; break-inside:avoid;}
+@media (max-width:640px){ .toc ol{columns:1;} }
+hr.rule{border:0; border-top:1px solid var(--line); margin:44px 0;}
+.small{font-size:13px; color:var(--ink-3);}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">
+    <span>{{REPO_NAME}} · repo-wide audit</span>
+    <span>{{DATE}}</span>
+    <span>branch <b>{{BRANCH}}</b></span>
+    <span>HEAD <b>{{HEAD_SHA}}</b></span>
+  </div>
+  <h1>Primitive &amp; Token Conformance</h1>
+  <p class="dek">Every tracked file in {{REPO_NAME}}, scanned for hand-rolled HTML and CSS that an existing {{PRIMITIVE_LIBRARY_NAME}} component or {{TOKEN_SYSTEM_NAME}} design token already covers — or could cover if one were created. No sampling: {{TOTAL_FILES}} files enumerated, {{UI_FILES}} of them carrying a UI surface, all machine-scanned and every hit category hand-triaged against {{CONTRACT_SOURCE}}.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><span class="n">{{TOTAL_FILES}}</span><span class="l">Files enumerated</span></div>
+  <div class="stat"><span class="n">{{UI_FILES}}</span><span class="l">UI-bearing, scanned</span></div>
+  <div class="stat hot"><span class="n">{{FINDINGS_TOTAL}}</span><span class="l">Findings (hits)</span></div>
+  <div class="stat hot"><span class="n">{{FILES_WITH_FINDINGS}}</span><span class="l">Files with findings</span></div>
+  <div class="stat"><span class="n">{{TRIAGED_EXPECTED}}</span><span class="l">Hits triaged as expected</span></div>
+  <div class="stat good"><span class="n">{{CONFIRMED_BUGS}}</span><span class="l">Confirmed live bugs</span></div>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <h4 style="margin:0">Contents</h4>
+  <ol>
+    <li><a href="#verdict">Verdict</a></li>
+    <li><a href="#method">Method &amp; coverage</a></li>
+    <!-- Only include #bug if the scan turned up a confirmed live rendering bug (e.g. a build-scan glob gap). Delete otherwise. -->
+    <li><a href="#bug">Confirmed live bugs</a></li>
+    <li><a href="#category">Findings by category</a></li>
+    <li><a href="#detector">Findings by detector</a></li>
+    <!-- Add/remove per-category deep-dive sections to match what this repo's own findings actually concentrate in — don't keep a section with nothing in it. -->
+    <li><a href="#offenders">Top files by finding count</a></li>
+    <li><a href="#exempt">Verified exempt — examined, not flagged</a></li>
+    <li><a href="#changes">Changes made</a></li>
+    <li><a href="#waves">Proposed remediation waves</a></li>
+  </ol>
+</nav>
+
+<!-- ============================= -->
+<section id="verdict">
+<h2>Verdict <span class="tag">summary</span></h2>
+
+<p class="lead">{{ONE_PARAGRAPH_HEADLINE_VERDICT — is the token/primitive layer real but under-adopted, genuinely missing, or something else? Say it plainly.}}</p>
+
+<p>{{TWO_OR_THREE_SENTENCES_ON_THE_GAP_SHAPE}}</p>
+
+<ol>
+  <li><strong>{{TOP_FINDING_1_HEADLINE}}</strong> {{ONE_SENTENCE}}</li>
+  <li><strong>{{TOP_FINDING_2_HEADLINE}}</strong> {{ONE_SENTENCE}}</li>
+  <li><strong>{{TOP_FINDING_3_HEADLINE}}</strong> {{ONE_SENTENCE}}</li>
+</ol>
+
+<div class="ei">
+  <div class="e"><span class="lab">Evidence</span><p>{{WHAT_WAS_DIRECTLY_OBSERVED — cite the scan run, the token/component inventory source files, the lint/gate config read.}}</p></div>
+  <div class="i"><span class="lab">Inference</span><p>{{WHAT_WAS_CONCLUDED_FROM_THAT — clearly framed as interpretation, not fact. See the evidence-and-inference skill's discipline.}}</p></div>
+</div>
+</section>
+
+<!-- ============================= -->
+<section id="method">
+<h2>Method &amp; coverage <span class="tag">every file</span></h2>
+
+<p>Every path returned by <code>git ls-files</code> was enumerated and assigned a zone. Files with a possible HTML/CSS surface were read and run through {{DETECTOR_COUNT}} detectors; the remainder were inventoried and confirmed to carry no markup or style surface.</p>
+
+<h4>Zone coverage</h4>
+<div class="tw">
+<table>
+<thead><tr><th>Zone</th><th class="num">Files</th><th class="num">UI-bearing</th><th class="num">With findings</th><th class="num">Findings</th><th>What it is</th></tr></thead>
+<tbody>
+{{ZONE_TABLE_ROWS — one <tr data-sev="crit|warn|info|ok"> per zone, sorted by findings descending. severity is your judgment call per zone (e.g. the primitive library's own source zone is "info" — raw elements are expected there; a broadly-scoped app zone with high findings is "crit").}}
+</tbody>
+<tfoot><tr><td>Total</td><td class="num">{{TOTAL_FILES}}</td><td class="num">{{UI_FILES}}</td><td class="num">{{FILES_WITH_FINDINGS}}</td><td class="num">{{FINDINGS_TOTAL}}</td><td></td></tr></tfoot>
+</table>
+<caption>"Findings" excludes hits triaged as expected for their zone and hits inside test files.</caption>
+</div>
+</section>
+
+<!-- ============================= -->
+<!-- Delete this whole section if the scan found no confirmed live bug — don't manufacture one to fill the template. A "confirmed" bug here means you verified it against the actual build output or a live render, not just the source regex hit. -->
+<section id="bug">
+<h2>Confirmed live bugs <span class="tag">ships today</span></h2>
+
+<div class="note crit">
+<h3>{{BUG_HEADLINE}}</h3>
+<p>{{WHAT_THE_ROOT_CAUSE_IS}}</p>
+</div>
+
+<div class="ei">
+  <div class="e"><span class="lab">Evidence</span><p>{{HOW_IT_WAS_CONFIRMED — grep the built output, live-render check, etc. A source-level regex hit alone is NOT confirmation.}}</p></div>
+  <div class="i"><span class="lab">Inference</span><p>{{ANY_UNCERTAINTY_LEFT}}</p></div>
+</div>
+
+<h4>Fix</h4>
+<pre>{{THE_ACTUAL_FIX}}</pre>
+</section>
+
+<!-- ============================= -->
+<section id="category">
+<h2>Findings by category <span class="tag">{{FINDINGS_TOTAL}} hits</span></h2>
+<div class="tw">
+<table>
+<thead><tr><th>Category</th><th class="num">Hits</th><th class="num">Files</th><th>What it means</th><th>Target</th></tr></thead>
+<tbody>
+{{CATEGORY_TABLE_ROWS}}
+</tbody>
+<tfoot><tr><td>Total</td><td class="num">{{FINDINGS_TOTAL}}</td><td class="num">{{FILES_WITH_FINDINGS}}</td><td></td><td></td></tr></tfoot>
+</table>
+</div>
+</section>
+
+<!-- ============================= -->
+<section id="detector">
+<h2>Findings by detector <span class="tag">all {{DETECTOR_COUNT}}</span></h2>
+<div class="tw">
+<table>
+<thead><tr><th>Detector</th><th class="num">Hits</th><th class="num">Files</th><th>Category</th></tr></thead>
+<tbody>
+{{DETECTOR_TABLE_ROWS}}
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============================= -->
+<section id="offenders">
+<h2>Top files by finding count <span class="tag">where to start</span></h2>
+<div class="tw">
+<table>
+<thead><tr><th>File</th><th>Zone</th><th class="num">Hits</th><th>Top detectors</th></tr></thead>
+<tbody>
+{{TOP_FILES_TABLE_ROWS — top 20-30}}
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============================= -->
+<section id="exempt">
+<h2>Verified exempt — examined, not flagged <span class="tag">{{EXPECTED_HITS_COUNT}} hits</span></h2>
+<p>Hits suppressed by the zone-expected rules in the scan config, PLUS anything hand-reviewed during triage and judged not a real violation (cite the specific reasoning — "this is tenant-authored data, not chrome styling," "this renders inside an isolated iframe that can't see the token system," etc. — a bare "exempt" with no reason is worth re-checking, not trusting).</p>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th class="num">Hits</th><th>Why it's exempt</th></tr></thead>
+<tbody>
+{{EXEMPT_TABLE_ROWS}}
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============================= -->
+<section id="changes">
+<h2>Changes made <span class="tag">{{CHANGES_TAG — "none — audit only" on first publish, or "N waves, DATE range" after a remediation run}}</span></h2>
+<div class="note">
+<p>{{EITHER "This run was scoped as an audit. No source file was modified." OR a summary pointing at the wave table below.}}</p>
+</div>
+<div class="tw">
+<table>
+<thead><tr><th>Date</th><th>Wave</th><th>Files touched</th><th>Findings closed</th><th>Verified by</th></tr></thead>
+<tbody>
+{{CHANGES_TABLE_ROWS — leave a single "No changes applied." centered row on first publish}}
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============================= -->
+<section id="waves">
+<h2>Proposed remediation waves <span class="tag">sequenced</span></h2>
+<p>Ordered by dependency, not by size. {{NOTE: this skill's job stops at producing this plan — executing it is a separate, repo-specific coding-run pass with its own judgment calls (see SKILL.md's explicit scope boundary). Don't let the audit run try to fix things itself.}}</p>
+<div class="tw">
+<table>
+<thead><tr><th>Wave</th><th>Scope</th><th class="num">Closes</th><th>Why here in the order</th></tr></thead>
+<tbody>
+{{WAVE_TABLE_ROWS}}
+</tbody>
+</table>
+</div>
+</section>
+
+<hr class="rule">
+<p class="small">Scanner: {{DETECTOR_COUNT}} detectors over <code>git ls-files</code> output, zone-classified, with per-zone expected-pattern suppression and manual triage of every category. Contract sources: {{CONTRACT_SOURCE_LIST}}.</p>
+</div>
